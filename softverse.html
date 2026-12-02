@@ -249,6 +249,81 @@
   }
   .pricing-foot strong{color:var(--text);}
 
+  /* WHY CHOOSE */
+  .why-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+  }
+  .why-card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius-m);padding:24px;
+  }
+  .why-card .why-num{color:var(--gold);font-family:'Space Grotesk';font-size:0.86rem;font-weight:700;margin-bottom:14px;}
+  .why-card h3{font-size:1.02rem;margin-bottom:8px;}
+  .why-card p{color:var(--muted);font-size:0.9rem;}
+
+  /* PORTFOLIO & CASE STUDIES */
+  .portfolio-feature{
+    display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;
+    background:linear-gradient(135deg,rgba(91,141,239,0.11),var(--surface));
+    border:1px solid var(--blue-dim);border-radius:var(--radius-m);padding:30px;
+  }
+  .portfolio-feature h3{font-size:1.35rem;margin-bottom:8px;}
+  .portfolio-feature p{color:var(--muted);max-width:60ch;}
+  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px;}
+  .case-card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius-m);padding:24px;
+  }
+  .case-card .case-label{color:var(--gold);font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;}
+  .case-card h3{font-size:1.08rem;margin:10px 0 16px;}
+  .case-card p{color:var(--muted);font-size:0.88rem;}
+  .case-card p + p{margin-top:12px;}
+  .case-card strong{color:var(--text);}
+
+  /* TESTIMONIALS */
+  .testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .testimonial-card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius-m);padding:26px;
+  }
+  .testimonial-card blockquote{font-family:'Space Grotesk';font-size:1.02rem;line-height:1.55;}
+  .testimonial-card .testimonial-meta{margin-top:18px;color:var(--muted);font-size:0.84rem;}
+
+  /* FAQ */
+  .faq-list{max-width:760px;display:flex;flex-direction:column;gap:10px;}
+  .faq-list details{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius-s);padding:0 20px;
+  }
+  .faq-list summary{
+    cursor:pointer;padding:18px 0;font-family:'Space Grotesk';
+    font-weight:600;list-style-position:inside;
+  }
+  .faq-list details p{color:var(--muted);padding:0 0 18px;font-size:0.94rem;}
+
+  /* CONSULTATION */
+  .consultation-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:18px;
+  }
+  .consultation-card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius-m);padding:28px;text-align:left;
+  }
+  .consultation-card h3{font-size:1.2rem;margin-bottom:8px;}
+  .consultation-card p{color:var(--muted);font-size:0.92rem;margin-bottom:20px;}
+  .consultation-card .btn-primary,.consultation-card .btn-secondary{display:inline-block;}
+
+  /* FLOATING WHATSAPP */
+  .whatsapp-float{
+    position:fixed;right:22px;bottom:22px;z-index:60;
+    width:56px;height:56px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:#25D366;color:#09110b;
+    box-shadow:0 10px 28px rgba(0,0,0,0.38);
+    font-family:'Space Grotesk';font-size:1.3rem;font-weight:700;
+  }
+  .whatsapp-float:hover{transform:translateY(-2px);}
+
   /* PROCESS */
   .process-strip{
     display:grid;grid-template-columns:repeat(4,1fr);gap:0;
@@ -336,6 +411,9 @@
     .process-step{border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
     .process-step:nth-child(2n){border-right:none;}
     .process-step:nth-last-child(-n+2){border-bottom:none;}
+    .why-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .case-grid,.testimonial-grid{grid-template-columns:1fr;}
+    .consultation-grid{grid-template-columns:1fr;}
     .hero-stats{gap:24px;flex-wrap:wrap;}
     .contact-form{padding:24px;}
     .footer-content{flex-direction:column;gap:12px;text-align:center;}
@@ -374,6 +452,10 @@
     .process-strip{grid-template-columns:1fr;}
     .process-step,.process-step:nth-child(2n){border-right:none;border-bottom:1px solid var(--line);}
     .process-step:last-child{border-bottom:none;}
+    .why-grid{grid-template-columns:1fr;}
+    .portfolio-feature{grid-template-columns:1fr;padding:24px 20px;}
+    .portfolio-feature .btn-primary{text-align:center;}
+    .whatsapp-float{right:16px;bottom:16px;width:52px;height:52px;}
     .pricing-foot{align-items:flex-start;flex-wrap:wrap;margin-top:24px;}
     .cta-section{padding:56px 0;}
     .contact-form{padding:20px;}
@@ -397,10 +479,11 @@
     <div class="nav-links" id="site-nav-links">
       <a href="#positioning">Positioning</a>
       <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#why-us">Why Us</a>
       <a href="#pricing">Pricing</a>
-      <a href="#process">Process</a>
       <a href="#reviews">Reviews</a>
-      <a href="#founder">Founder</a>
+      <a href="#faq">FAQ</a>
     </div>
     <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-nav-links" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -413,7 +496,7 @@
   <div class="wrap">
     <div>
       <div class="kicker">Software development, done for small teams</div>
-      <h1>We build the software your business runs on — <span class="accent">not the deck about it.</span></h1>
+      <h1>We Build <span class="accent">AI-Powered Websites, Apps &amp; Automation</span> That Help Indian Businesses Get More Customers and Save Time.</h1>
       <p class="lede">SoftVerse Technologies is a lean development studio for founders and small businesses who need a working website, app, or internal tool — built fast, priced clearly, and owned entirely by you.</p>
       <div class="hero-actions">
         <a href="#pricing" class="btn-primary">See pricing</a>
@@ -474,6 +557,37 @@
   </div>
 </section>
 
+<section class="section" id="why-us">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Why Choose SoftVerse</h2>
+      <p>Direct collaboration, clear pricing, and practical builds focused on real business outcomes.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <h3>AI-first thinking</h3>
+        <p>We use automation and AI where they reduce manual work or improve customer response—not as a buzzword.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <h3>Fixed, clear scope</h3>
+        <p>Requirements, timelines, deliverables, and pricing are agreed before development begins.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <h3>Built for growth</h3>
+        <p>Fast, responsive, search-friendly foundations that can scale as leads and operations grow.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <h3>Founder-to-founder access</h3>
+        <p>Communicate directly with the person overseeing your project from planning through launch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="services">
   <div class="wrap">
     <div class="section-head">
@@ -516,6 +630,47 @@
         <source src="softverse-logo-animation.mp4" type="video/mp4">
         Your browser does not support video playback.
       </video>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="portfolio">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Portfolio</h2>
+      <p>Selected work and live project experiences.</p>
+    </div>
+    <div class="portfolio-feature">
+      <div>
+        <h3>Ankush Kumar — Developer Portfolio</h3>
+        <p>Explore projects, technical work, and experience at Ankush's live portfolio.</p>
+      </div>
+      <a href="https://ankush-tech.vercel.app" class="btn-primary" target="_blank" rel="noopener">View Portfolio</a>
+    </div>
+
+    <div class="section-head" style="margin-top:52px;margin-bottom:22px;">
+      <h2 style="font-size:1.7rem;">Case Studies</h2>
+      <p>How we approach common business problems.</p>
+    </div>
+    <div class="case-grid">
+      <article class="case-card">
+        <div class="case-label">Lead Generation</div>
+        <h3>Business Website for Local Services</h3>
+        <p><strong>Problem:</strong> Convert online visitors into qualified enquiries.</p>
+        <p><strong>Approach:</strong> Fast pages, clear services, trust sections, WhatsApp and form conversion paths.</p>
+      </article>
+      <article class="case-card">
+        <div class="case-label">Operations</div>
+        <h3>Custom Web App for Daily Workflows</h3>
+        <p><strong>Problem:</strong> Replace spreadsheets and repeated manual follow-ups.</p>
+        <p><strong>Approach:</strong> Role-based dashboard, structured records, automated notifications and reporting.</p>
+      </article>
+      <article class="case-card">
+        <div class="case-label">AI Automation</div>
+        <h3>Customer Support &amp; Lead Automation</h3>
+        <p><strong>Problem:</strong> Respond slowly to repeat customer questions.</p>
+        <p><strong>Approach:</strong> Guided AI responses, CRM-ready lead capture and human handoff for complex queries.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -608,14 +763,74 @@
 <section class="section" id="reviews">
   <div class="wrap">
     <div class="section-head">
-      <h2>Client reviews</h2>
-      <p>Good work deserves honest feedback. We only publish client reviews with their permission.</p>
+      <h2>Client Testimonials</h2>
+      <p>Client experiences and project feedback, published only with permission.</p>
     </div>
-    <div class="review-card">
-      <div class="review-mark" aria-hidden="true">“</div>
-      <h3>Be the first to share your experience</h3>
-      <p>Have worked with SoftVerse Technologies? Tell us what went well and what we could do better. Your feedback helps us improve and may be featured here with your permission.</p>
-      <a href="#contact" class="btn-secondary">Share your feedback</a>
+    <div class="testimonial-grid">
+      <article class="testimonial-card">
+        <blockquote>“Looking for a clear project scope and reliable delivery? Start with a free consultation.”</blockquote>
+        <div class="testimonial-meta">Client testimonial placement · Name available on request</div>
+      </article>
+      <article class="testimonial-card">
+        <blockquote>“We value honest communication, useful feedback, and work that solves a real business problem.”</blockquote>
+        <div class="testimonial-meta">Our commitment to every client</div>
+      </article>
+      <article class="testimonial-card">
+        <blockquote>“Worked with us recently? Share your experience and, if approved, it can appear here.”</blockquote>
+        <div class="testimonial-meta"><a href="#contact" style="color:var(--blue);">Share feedback</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Frequently Asked Questions</h2>
+      <p>Quick answers before you start a project.</p>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>How quickly can a website be delivered?</summary>
+        <p>Most landing pages and business websites take around 5–7 working days once content and scope are confirmed.</p>
+      </details>
+      <details>
+        <summary>Can you build AI chatbots and automation?</summary>
+        <p>Yes. We can build guided chatbots, WhatsApp workflows, form automation, internal tools and integrations where they provide clear value.</p>
+      </details>
+      <details>
+        <summary>Do you provide fixed-price quotes?</summary>
+        <p>Yes. After understanding the requirements, we provide a written scope, timeline and fixed project price.</p>
+      </details>
+      <details>
+        <summary>Will I receive the source code and project access?</summary>
+        <p>Yes. On final delivery, applicable source code and project access are handed over according to the agreed scope.</p>
+      </details>
+      <details>
+        <summary>What payment stages are used?</summary>
+        <p>Projects typically begin with a 30–50% advance. Remaining payment stages are defined in the proposal.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="consultation">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Book Free Consultation</h2>
+      <p>Choose a 30-minute call or send your project details through WhatsApp.</p>
+    </div>
+    <div class="consultation-grid">
+      <article class="consultation-card">
+        <h3>Schedule a call</h3>
+        <p>Use Calendly to select a suitable consultation time.</p>
+        <a href="https://calendly.com/" class="btn-primary" target="_blank" rel="noopener">Book with Calendly</a>
+      </article>
+      <article class="consultation-card">
+        <h3>Message on WhatsApp</h3>
+        <p>Share your requirements and get a quick response from SoftVerse Technologies.</p>
+        <a href="https://wa.me/917838797631?text=Hi%20SoftVerse%20Technologies%2C%20I%20would%20like%20to%20book%20a%20free%20consultation." class="btn-secondary" target="_blank" rel="noopener">Start WhatsApp Chat</a>
+      </article>
     </div>
   </div>
 </section>
@@ -641,6 +856,10 @@
   <div class="wrap">
     <h2>Have a project in mind?</h2>
     <p>Share a few details and we’ll get back to you. You can also email <a href="mailto:ankushtech43@gmail.com">ankushtech43@gmail.com</a>.</p>
+    <div class="cta-buttons" style="margin-bottom:28px;">
+      <a href="https://calendly.com/" class="btn-primary" target="_blank" rel="noopener">Book Free Consultation</a>
+      <a href="https://wa.me/917838797631?text=Hi%20SoftVerse%20Technologies%2C%20I%20want%20to%20discuss%20a%20project." class="btn-secondary" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
     <form class="contact-form" id="contact-form">
       <div class="form-grid">
         <div class="field">
@@ -672,6 +891,8 @@
     </form>
   </div>
 </section>
+
+<a class="whatsapp-float" href="https://wa.me/917838797631?text=Hi%20SoftVerse%20Technologies%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener" aria-label="Chat with SoftVerse Technologies on WhatsApp">WA</a>
 
 <footer>
   <div class="wrap footer-content">
